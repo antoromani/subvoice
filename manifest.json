@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "SubVoice",
+  "version": "3.0",
+  "description": "Lector en voz alta de subtítulos de video locales, online y youtube",
+  "permissions": ["storage", "tts", "scripting"],
+  "host_permissions": ["<all_urls>", "file://*/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [{
+    "matches": ["<all_urls>", "file://*/*"],
+    "js": ["youtube-parser.js", "content.js"],
+    "css": ["content.css"],
+    "run_at": "document_end"
+  }],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": "icon.png"
+  },
+  "icons": {
+    "128": "icon.png"
+  }
+}

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>SubVoice</title>
+  <style>
+    :root {
+      --primary: #2196F3;
+      --bg: #ffffff;
+      --text: #2d2d2d;
+      --border: #e0e0e0;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #1a1a1a;
+        --text: #dcdcdc;
+        --border: #404040;
+      }
+    }
+    body {
+      width: auto;
+      border-radius: 20px;
+      margin: 0;
+      padding: 10px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Segoe UI', system-ui;
+      font-size: 12px;
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .header img {
+      width: 20px;
+      height: 20px;
+    }
+    select {
+      flex: 1;
+      padding: 6px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--bg);
+      color: var(--text);
+    }
+    .section-title {
+      margin: 8px 0 -5px;
+    }
+    .youtube-badge {
+      background-color: #FF0000;
+      color: white;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 9px;
+      font-weight: bold;
+      display: none;
+    }
+    .control-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 6px 0;
+    }
+    .control-group label {
+      font-size: 10px;
+      color: #666;
+    }
+    .subtitle-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .value-indicator {
+      font-size: 10px;
+      margin-bottom: 0;
+    }
+    input[type="range"] {
+      flex: 1;
+      width: 100%;
+      height: 4px;
+    }
+    input[type="checkbox"] {
+      height: 18px;
+      width: 18px;
+      border-radius: 5px;
+    }
+    input[type="number"] {
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 3px;
+      color: var(--text);
+    }
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      background-color: var(--bg);
+      color: var(--text);
+    }
+    input[type="color"] {
+      border: none;
+      padding: 0;
+      background: none;
+      width: 24px;
+      height: 28px;
+    }
+    .file-access-message {
+      font-size: 8.8px;
+      color: #666;
+      text-align: left;
+      margin-top: 10px;
+      display: none;
+    }
+    .youtube-option {
+      display: none;
+      margin-top: 5px;
+      background: rgba(255, 0, 0, 0.05);
+      padding: 4px;
+      border-radius: 4px;
+    }
+    .youtube-option label {
+      font-size: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+    }
+    #youtubeCcCheck {
+      height: 14px;
+      width: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <img src="microphone.png" alt="Microphone Icon">
+    <select id="voiceSelect"></select>
+  </div>
+
+  <div class="section-title">
+    <span>VOZ</span>
+  </div>
+  <div class="control-group">
+    <div style="flex: 1;">
+      <div class="value-indicator" id="voiceSpeedValue">Velocidad: 1.00</div>
+      <input type="range" id="voiceSpeedRange" min="0.25" max="2" step="0.01" value="1">
+    </div>
+    <div style="flex: 1;">
+      <div class="value-indicator" id="voiceVolumeValue">Volumen: 1.00</div>
+      <input type="range" id="voiceVolumeRange" min="0.01" max="1" step="0.01" value="1">
+    </div>
+  </div>
+
+  <div class="section-title">VIDEO</div>
+  <div class="control-group">
+    <div style="flex: 1;">
+      <div class="value-indicator" id="playbackRateValue">Velocidad: 1.00</div>
+      <input type="range" id="playbackRateRange" min="0.25" max="2" step="0.01" value="1">
+    </div>
+    <div style="flex: 1;">
+      <div class="value-indicator" id="videoVolumeValue">Volumen: 1.00</div>
+      <input type="range" id="videoVolumeRange" min="0.01" max="1" step="0.01" value="1">
+    </div>
+  </div>
+
+  <div class="section-title">SUBTÍTULOS</div>
+  <div class="subtitle-controls" id="subtitleControls">
+    <input type="checkbox" id="showSubtitles" title="Mostrar" style="accent-color: var(--primary)">
+    <input type="number" id="fontSize" min="12" max="48" value="20" title="Tamaño">
+    <input type="color" id="textColor" value="#ffffff" title="Color de texto">
+    <input type="color" id="bgColor" value="#000000" title="Color de fondo">
+    <input type="range" id="bgOpacity" min="0" max="1" step="0.1" value="0.8" title="Opacidad fondo">
+    <span id="opacityValue">80%</span>
+  </div>
+  
+  <div class="youtube-option" id="youtubeOption">
+    <label>
+      <span>Leer subtítulos de YouTube</span>
+      <div style="display: flex; align-items: center; gap: 8px;">
+        <input type="checkbox" id="youtubeCcCheck">
+        <span class="youtube-badge" id="youtubeBadge">YouTube</span>
+      </div>
+    </label>
+  </div>
+
+  <div class="file-access-message" id="fileAccessMessage">
+    Para acceder a subtítulos locales, activa "Permitir acceso a URLs de archivo" en la configuración de la extensión.
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
